@@ -25,14 +25,11 @@ In an ad hoc network, devices relay each other's traffic over shared radio chann
 ## How it works
 ```mermaid
 flowchart LR
-    A["Random network<br/>1 to 8 base stations,<br/>3 to 5 devices each"] --> B["Connectivity graph<br/>links within 2 cells"]
-    B --> C["Candidate paths<br/>depth-first, up to 6 hops"]
-    C --> D["Priority queue<br/>fewest hops first"]
-    D --> E["Channel plan<br/>backtracking, skips blocked<br/>and adjacent channels"]
-    E -->|"no plan"| D
+    A["Random network<br/>devices link<br/>within 2 cells"] --> C["Candidate paths<br/>up to 6 hops,<br/>fewest hops first"]
+    C --> E["Channel plan<br/>skip blocked and<br/>adjacent channels"]
+    E -->|"no plan:<br/>next path"| C
     E -->|"plan found"| F["Commit route,<br/>mark channels busy"]
-    F --> G["Hop and channel<br/>statistics"]
-    G --> H["Dashboard charts"]
+    F --> G["Statistics and<br/>dashboard charts"]
 ```
 1. **Build a network.** Base stations are placed on a 10 x 10 grid at least 3 cells apart, and each gets its devices within 2 cells. Two devices within 2 cells of each other can talk directly.
 2. **Model the channels.** Each of the 4 to 10 channels gets an exponentially distributed rate. A lower rate means the channel is less likely to be busy.
